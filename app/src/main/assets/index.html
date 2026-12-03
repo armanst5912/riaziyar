@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071827">
+<title>ریاضی‌یار هشتم | آزمایشگاه ریاضیات</title>
+<style>
+:root{
+ --bg:#071827;--bg2:#0b2031;--panel:#102a3d;--panel2:#0d2435;--line:#1d4054;
+ --cyan:#39d6c5;--cyan2:#8bf1e5;--text:#eaf4f7;--muted:#91aab8;
+ --white:#fff;--amber:#f2bd66;--red:#ff8c8c;--green:#73e0b0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 75% -10%,#123b4c 0,transparent 34%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:72px;border-bottom:1px solid rgba(139,241,229,.13);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1220px)/2));background:rgba(7,24,39,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#45e0ce,#138f9b);display:grid;place-items:center;color:#05202a;font-size:25px;font-weight:bold;box-shadow:0 6px 24px #39d6c533}
+.brandname{font-size:18px;font-weight:bold;letter-spacing:-.4px}
+.brandname small{display:block;color:var(--muted);font-size:10px;font-weight:normal;letter-spacing:1px}
+.status{border:1px solid #286052;background:#0d302f;color:var(--cyan2);border-radius:30px;padding:5px 12px;font-size:11px;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.layout{max-width:1220px;margin:0 auto;padding:28px 22px 50px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}
+.sidebar{align-self:start;position:sticky;top:96px}
+.side-label{font-size:10px;color:#648395;letter-spacing:1.6px;margin:10px 12px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{width:100%;text-align:right;background:transparent;color:#9eb4c0;border:1px solid transparent;padding:11px 13px;border-radius:11px;display:flex;align-items:center;gap:11px;font-size:13px;transition:.18s}
+.nav button:hover{background:#102a3d;color:#eaf4f7}
+.nav button.active{background:linear-gradient(100deg,#123b48,#102a3d);border-color:#24665f;color:var(--cyan2);box-shadow:inset -3px 0 var(--cyan)}
+.navicon{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#17384b;color:var(--cyan2);font-size:14px}
+.sidebar-note{margin-top:24px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#0c2131;color:var(--muted);font-size:11px}
+.sidebar-note strong{color:var(--cyan2);display:block;margin-bottom:4px}
+.content{min-width:0}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:1.5px;margin-bottom:5px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:5px 0 22px}
+h1{font-size:27px;line-height:1.5;margin:0;font-weight:700;letter-spacing:-.7px}
+h2{font-size:16px;margin:0 0 5px}
+h3{font-size:13px;margin:0 0 7px;color:#d9ebf0}
+.sub{font-size:12px;color:var(--muted);margin:3px 0 0}
+.pill{font-size:10px;border:1px solid #28635f;color:var(--cyan2);background:#0d302f;padding:5px 10px;border-radius:30px;white-space:nowrap}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{background:linear-gradient(145deg,rgba(17,44,62,.97),rgba(12,34,50,.97));border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0;box-shadow:0 12px 30px #020b1226}
+.hero{padding:25px 26px;background:linear-gradient(115deg,#103849,#0d293e 60%,#0b2436);position:relative;overflow:hidden}
+.hero:after{content:"π";position:absolute;left:25px;top:-35px;font-size:180px;font-weight:bold;color:#ffffff08;line-height:1}
+.hero h1{font-size:30px;max-width:600px}
+.hero p{color:#aac4cf;font-size:13px;max-width:570px;margin:8px 0 18px}
+.primary{border:0;background:var(--cyan);color:#06232b;border-radius:9px;padding:10px 16px;font-weight:bold;font-size:12px;box-shadow:0 5px 18px #39d6c522}
+.primary:hover{background:var(--cyan2)}
+.secondary{border:1px solid #31566a;background:#102e42;color:#cde0e7;border-radius:9px;padding:9px 13px;font-size:12px}
+.secondary:hover{border-color:var(--cyan);color:var(--cyan2)}
+.tile{padding:17px;position:relative;overflow:hidden;min-height:152px}
+.tiletop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tileicon{width:38px;height:38px;border-radius:11px;background:#153e50;border:1px solid #286173;color:var(--cyan);display:grid;place-items:center;font-size:20px}
+.tiletag{font-size:9px;color:#7895a5;border:1px solid #294557;padding:3px 8px;border-radius:20px}
+.tile p{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.tile button{font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0b2233;border:1px solid #1c3b4e;border-radius:12px;padding:13px}
+.stat b{font-size:21px;color:var(--cyan2);display:block}
+.stat span{font-size:10px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.section-title span{font-size:10px;color:var(--muted)}
+.fieldrow{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.field{flex:1;min-width:110px}
+label{display:block;font-size:11px;color:#a8c0cb;margin-bottom:5px}
+input[type=number],input[type=text]{width:100%;background:#081d2c;border:1px solid #315166;border-radius:9px;color:var(--text);padding:10px 11px;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #39d6c51a}
+input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
+.rangebox{background:#0a2131;border:1px solid #1d4054;border-radius:11px;padding:12px;margin:10px 0}
+.rangehead{display:flex;justify-content:space-between;font-size:11px;color:#b9d0d9}
+.rangehead b{color:var(--cyan2);font-size:13px}
+.output{padding:13px 15px;border:1px solid #28635f;background:#0b302f;border-radius:11px;color:#d9fff7;font-size:12px;margin-top:12px;line-height:2}
+.output strong{color:var(--cyan2)}
+.hint{border-right:3px solid var(--amber);background:#30291d;color:#d7c49f;border-radius:8px;padding:10px 12px;font-size:11px;margin-top:13px}
+.diagram{background:#081e2d;border:1px solid #23475a;border-radius:13px;padding:10px}
+.diagram svg{display:block;width:100%;height:auto;max-height:300px}
+.kicker{font-size:10px;color:#7393a4;margin-bottom:5px}
+.equation{font-size:22px;direction:ltr;text-align:center;color:var(--cyan2);padding:12px}
+.steps{display:grid;gap:8px;margin-top:12px}
+.step{display:flex;gap:10px;align-items:flex-start;background:#0a2131;border:1px solid #1b3c50;border-radius:10px;padding:10px;font-size:11px;color:#bfd0d8}
+.stepnum{flex:0 0 23px;height:23px;border-radius:7px;background:#174b54;color:var(--cyan2);display:grid;place-items:center;font-weight:bold}
+.dice{font-size:48px;text-align:center;padding:8px}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:130px;margin:15px 0 5px}
+.barcol{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}
+.bar{width:100%;max-width:35px;min-height:3px;background:linear-gradient(180deg,var(--cyan),#168c91);border-radius:6px 6px 2px 2px;transition:height .2s}
+.barlabel{font-size:10px;color:var(--muted)}
+.barval{font-size:10px;color:#cde0e7}
+.quizoption{width:100%;text-align:right;padding:10px 12px;margin:5px 0;background:#0a2131;border:1px solid #28485b;color:#d8e8ed;border-radius:9px;font-size:12px}
+.quizoption:hover:not(:disabled){border-color:var(--cyan);background:#103244}
+.quizoption:disabled{opacity:.8}
+.feedback{font-size:11px;margin-top:12px;padding:12px;border-radius:10px;display:none}
+.feedback.good{display:block;background:#0b3028;border:1px solid #1f6754;color:#a9efd4}
+.feedback.bad{display:block;background:#342522;border:1px solid #74483d;color:#ffd0c0}
+.footer{border-top:1px solid #173548;margin-top:30px;padding:16px 0;color:#6f8b9b;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding-top:16px}.sidebar{position:static}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{justify-content:center;text-align:center;padding:9px 5px;font-size:10px;flex-direction:column;gap:4px}.side-label,.sidebar-note{display:none}}
+@media(max-width:560px){.topbar{padding:0 14px;height:62px}.layout{padding:14px 12px 35px}.grid.two,.grid.three{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.hero{padding:20px}.hero h1{font-size:24px}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:17px}.panel{padding:15px}.brandname{font-size:15px}}
+
+.canvas3d-box{
+ background:radial-gradient(circle at 50% 35%,#10374a 0%,#061724 100%);
+ border:1px solid #23475a;border-radius:13px;position:relative;overflow:hidden;
+ height:220px;margin-top:12px;touch-action:none;cursor:grab;
+}
+.canvas3d-box:active{cursor:grabbing}
+.canvas3d-box canvas{display:block;width:100%;height:100%}
+.tag3d{
+ position:absolute;bottom:8px;left:10px;background:rgba(7,24,39,.78);
+ border:1px solid rgba(139,241,229,.22);color:#91aab8;font-size:10px;
+ padding:2px 9px;border-radius:20px;pointer-events:none;
+}
+.mission-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.m-card{background:#0a2131;border:1px solid #24475c;border-radius:12px;padding:11px;text-align:center;transition:.2s}
+.m-card.active{border-color:var(--amber);background:#292214}
+.m-card.done{border-color:var(--green);background:#0c2e28}
+.m-card b{display:block;font-size:12px;margin-top:4px}
+.m-card span{font-size:10px;color:var(--muted)}
+.m-story{background:#0a2131;border-right:3px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:12px;margin-bottom:12px}
+@media(max-width:700px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">π</div><div class="brandname">ریاضی‌یار هشتم<small>آزمایشگاه تعاملی ریاضیات</small></div></div>
+ <div class="status"><i class="dot"></i> حالت آفلاین فعال</div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-label">فضای یادگیری</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="navicon">⌂</span>داشبورد</button>
+  <button data-page="geometry"><span class="navicon">△</span>آزمایشگاه هندسه</button>
+  <button data-page="algebra"><span class="navicon">x²</span>آزمایشگاه جبر</button>
+  <button data-page="statistics"><span class="navicon">▥</span>آمار و احتمال</button>
+  <button data-page="missions"><span class="navicon">⚑</span>مأموریت‌ها</button>
+  <button data-page="assessment"><span class="navicon">✓</span>سنجش یادگیری</button>
+ </nav>
+ <div class="sidebar-note"><strong>یادگیری فعال</strong>هر آزمایش را با پیش‌بینی خودت شروع کن؛ سپس نتیجه را بررسی و دلیل آن را توضیح بده.</div>
+</aside>
+<main class="content">
+<section id="home" class="page active">
+ <div class="panel hero">
+  <div class="eyebrow">محیط یادگیری ریاضی پایه هشتم</div>
+  <h1>از فرمول عبور کن؛<br>ریاضی را کشف کن.</h1>
+  <p>در سه آزمایشگاه تعاملی، رابطه‌ها را بررسی کن، فرضیه بساز و با داده و محاسبه به نتیجه برس.</p>
+  <button class="primary" data-open="geometry">شروع کاوش هندسه ←</button>
+ </div>
+ <div class="grid three" style="margin-top:14px">
+  <div class="panel tile"><div class="tiletop"><div class="tileicon">△</div><span class="tiletag">آزمایشگاه ۰۱</span></div><h2>هندسه پویا</h2><p>بررسی رابطه فیثاغورس با تغییر اندازه ضلع‌ها و مشاهده شکل دوبعدی و سه‌بعدی.</p><button class="secondary" data-open="geometry">ورود به آزمایشگاه</button></div>
+  <div class="panel tile"><div class="tiletop"><div class="tileicon">x²</div><span class="tiletag">آزمایشگاه ۰۲</span></div><h2>جبر و معادله</h2><p>حل معادله و مشاهده اثر عملیات یکسان بر دو طرف تساوی در نمای سه‌بعدی.</p><button class="secondary" data-open="algebra">ورود به آزمایشگاه</button></div>
+  <div class="panel tile"><div class="tiletop"><div class="tileicon">▥</div><span class="tiletag">آزمایشگاه ۰۳</span></div><h2>آمار و احتمال</h2><p>اجرای آزمایش تصادفی، گردآوری داده و تحلیل نتایج با تاس و نمودار سه‌بعدی.</p><button class="secondary" data-open="statistics">ورود به آزمایشگاه</button></div>
+ </div>
+ <div class="panel tile" style="margin-top:14px;min-height:auto">
+  <div class="tiletop"><div class="tileicon">⚑</div><span class="tiletag">بازی و چالش</span></div>
+  <h2>مأموریت‌های ریاضی</h2>
+  <p>با حل مأموریت‌های مرحله‌ای و تعاملی در محیط سه‌بعدی، مفاهیم هشتم را با بازی تمرین کن و امتیاز بگیر.</p>
+  <button class="primary" data-open="missions">ورود به مأموریت‌ها</button>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <div class="section-title"><h2>نقشه مسیر یادگیری</h2><span>پیشنهاد برای شروع</span></div>
+  <div class="stats"><div class="stat"><b>۰۱</b><span>مشاهده و پیش‌بینی</span></div><div class="stat"><b>۰۲</b><span>آزمایش و محاسبه</span></div><div class="stat"><b>۰۳</b><span>نتیجه‌گیری و سنجش</span></div></div>
+ </div>
+</section>
+
+<section id="geometry" class="page">
+ <div class="pagehead"><div><div class="eyebrow">آزمایشگاه ۰۱ / هندسه</div><h1>رابطه فیثاغورس</h1><p class="sub">بررسی رابطه میان ضلع‌های مثلث قائم‌الزاویه</p></div><span class="pill">کاوش تعاملی</span></div>
+ <div class="grid two">
+  <div class="panel">
+   <div class="section-title"><h2>تنظیم ضلع‌ها</h2><span>واحد دلخواه</span></div>
+   <div class="rangebox"><div class="rangehead"><label for="aRange">ضلع قائم اول (a)</label><b id="aValue">۳</b></div><input id="aRange" type="range" min="1" max="10" value="3"></div>
+   <div class="rangebox"><div class="rangehead"><label for="bRange">ضلع قائم دوم (b)</label><b id="bValue">۴</b></div><input id="bRange" type="range" min="1" max="10" value="4"></div>
+   <div class="output" id="pythOutput">مقدار ضلع‌ها را تغییر بده تا رابطه را بررسی کنی.</div>
+   <div class="hint">پیش‌بینی کن: اگر یکی از ضلع‌های قائم بزرگ‌تر شود، طول وتر چه تغییری می‌کند؟</div>
+  </div>
+  <div class="panel">
+   <div class="section-title"><h2>نمایش هندسی</h2><span>نمایش زنده</span></div>
+   <div class="diagram"><svg id="triangleSvg" viewBox="0 0 360 260" role="img" aria-label="نمایش مثلث قائم الزاویه"><polygon id="trianglePoly" points="48,210 48,90 208,210" fill="#39d6c51c" stroke="#39d6c5" stroke-width="2.5"/><path id="rightAngle" d="M48 192 L66 192 L66 210" fill="none" stroke="#f2bd66" stroke-width="2"/><text id="aLabel" x="30" y="150" fill="#8bf1e5" font-size="13">a = 3</text><text id="bLabel" x="120" y="232" fill="#8bf1e5" font-size="13">b = 4</text><text id="cLabel" x="150" y="135" fill="#f2bd66" font-size="13">c = 5</text><text x="52" y="76" fill="#91aab8" font-size="10">۹۰°</text></svg></div>
+   <p class="sub" style="text-align:center">شکل با تغییر مقدار ضلع‌ها به‌روزرسانی می‌شود.</p>
+   <div class="canvas3d-box"><canvas id="geo3dCanvas"></canvas><div class="tag3d">نمای سه‌بعدی فیثاغورس (با لمس بچرخان)</div></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h2>استدلال ریاضی</h2><div class="equation">c² = a² + b²</div><div id="pythSteps" class="steps"></div></div>
+</section>
+
+<section id="algebra" class="page">
+ <div class="pagehead"><div><div class="eyebrow">آزمایشگاه ۰۲ / جبر</div><h1>تعادل در معادله</h1><p class="sub">چرا باید یک عمل را روی هر دو طرف تساوی انجام دهیم؟</p></div><span class="pill">حل مرحله‌ای</span></div>
+ <div class="grid two">
+  <div class="panel">
+   <h2>ساخت معادله</h2><p class="sub">معادله‌ای از شکل x + a = b بساز.</p>
+   <div class="fieldrow"><div class="field"><label for="algA">مقدار a</label><input id="algA" type="number" value="۵" min="-50" max="50"></div><div class="field"><label for="algB">مقدار b</label><input id="algB" type="number" value="۱۲" min="-50" max="50"></div></div>
+   <button class="primary" id="solveEquation">نمایش مراحل حل</button>
+   <div class="output" id="algAnswer">مقدارها را انتخاب کن و مراحل حل را ببین.</div>
+  </div>
+  <div class="panel">
+   <h2>اصل تساوی</h2><div class="equation">x + a = b</div>
+   <div class="diagram" style="padding:18px">
+    <div style="display:flex;align-items:center;justify-content:space-around;gap:10px">
+     <div style="text-align:center;flex:1"><div style="border:1px solid #39d6c5;border-radius:9px;padding:14px 4px;color:#8bf1e5">طرف چپ</div><small class="sub">x + a</small></div>
+     <div style="font-size:24px;color:var(--amber)">=</div>
+     <div style="text-align:center;flex:1"><div style="border:1px solid #39d6c5;border-radius:9px;padding:14px 4px;color:#8bf1e5">طرف راست</div><small class="sub">b</small></div>
+    </div>
+   </div>
+   <div class="hint">تساوی مانند یک ترازو است: برای حفظ تعادل، تغییر دو طرف باید یکسان باشد.</div>
+   <div class="canvas3d-box"><canvas id="alg3dCanvas"></canvas><div class="tag3d">ترازوی سه‌بعدی تعادل معادله (با لمس بچرخان)</div></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h2>مراحل استدلال</h2><div id="algSteps" class="steps"><div class="step"><span class="stepnum">۱</span>ابتدا معادله را می‌نویسیم.</div><div class="step"><span class="stepnum">۲</span>از دو طرف مقدار یکسان کم می‌کنیم.</div></div></div>
+</section>
+
+<section id="statistics" class="page">
+ <div class="pagehead"><div><div class="eyebrow">آزمایشگاه ۰۳ / آمار و احتمال</div><h1>آزمایش تصادفی و تحلیل داده</h1><p class="sub">با اجرای آزمایش، داده تولید کن و الگوها را بررسی کن.</p></div><span class="pill">آزمایش مجازی</span></div>
+ <div class="grid two">
+  <div class="panel">
+   <div class="section-title"><h2>پرتاب تاس</h2><span>احتمال نظری هر رو: ۱/۶</span></div>
+   <div class="dice" id="diceFace">⚄</div>
+   <div style="display:flex;gap:8px;justify-content:center"><button class="primary" id="rollOne">یک بار پرتاب</button><button class="secondary" id="rollTen">۱۰ بار پرتاب</button><button class="secondary" id="resetDice">پاک‌کردن</button></div>
+   <div class="output" id="diceSummary">هنوز آزمایشی انجام نشده است.</div>
+  </div>
+  <div class="panel">
+   <div class="section-title"><h2>فراوانی مشاهده‌شده</h2><span id="rollCount">۰ پرتاب</span></div>
+   <div class="bars" id="diceBars"></div>
+   <p class="sub">با افزایش تعداد پرتاب‌ها، فراوانی نسبی را با احتمال نظری مقایسه کن.</p>
+   <div class="canvas3d-box" style="height:175px"><canvas id="stat3dCanvas"></canvas><div class="tag3d">تاس و ستون‌های سه‌بعدی فراوانی</div></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h2>تحلیل مجموعه داده</h2><p class="sub">اعداد را با ویرگول از هم جدا کن.</p>
+  <div class="fieldrow"><div class="field"><label for="dataInput">داده‌ها</label><input id="dataInput" type="text" value="۴، ۷، ۷، ۱۰، ۱۲"></div><div style="align-self:end"><button class="primary" id="analyzeData">تحلیل داده‌ها</button></div></div>
+  <div class="output" id="dataOutput">پس از تحلیل، میانگین و دامنه تغییرات نمایش داده می‌شود.</div>
+ </div>
+</section>
+
+<section id="missions" class="page">
+ <div class="pagehead"><div><div class="eyebrow">یادگیری با بازی</div><h1>مأموریت‌های ریاضی</h1><p class="sub">مسئله‌های مرحله‌ای را در محیط سه‌بعدی حل کن و امتیاز کسب کن.</p></div><span class="pill" id="mXpPill">امتیاز مأموریت: ۰</span></div>
+ <div class="mission-grid" id="mCardsBox"></div>
+ <div class="panel">
+  <div class="m-story" id="mStoryBox"></div>
+  <div class="grid two">
+   <div>
+    <div id="mInputArea"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+     <button class="primary" id="mCheckBtn">ثبت و بررسی مأموریت</button>
+     <button class="secondary" id="mNextBtn" style="display:none">مأموریت بعدی</button>
+    </div>
+    <div class="feedback" id="mFeedbackBox"></div>
+   </div>
+   <div>
+    <div class="canvas3d-box" style="margin-top:0;height:210px"><canvas id="m3dCanvas"></canvas><div class="tag3d">شبیه‌ساز سه‌بعدی مأموریت</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="assessment" class="page">
+ <div class="pagehead"><div><div class="eyebrow">سنجش یادگیری</div><h1>آزمون مفهومی</h1><p class="sub">پاسخ بده، بازخورد بگیر و دلیل ریاضی را بررسی کن.</p></div><span class="pill">۳ پرسش</span></div>
+ <div class="panel">
+  <div class="section-title"><h2 id="questionTitle">پرسش ۱</h2><span id="questionProgress">۱ از ۳</span></div>
+  <div class="kicker">پاسخ درست را انتخاب کن</div>
+  <div id="questionText" style="font-size:15px;margin:10px 0 14px"></div>
+  <div id="questionOptions"></div>
+  <div id="questionFeedback" class="feedback"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px"><span class="sub" id="scoreLabel">امتیاز: ۰</span><button class="primary" id="nextQuestion" style="display:none">پرسش بعدی</button></div>
+ </div>
+ <div class="hint">این آزمون کوتاه برای بازخورد اولیه است؛ برای نسخه نهایی جشنواره باید بانک سؤال متنوع و بازبینی‌شده تهیه شود.</div>
+</section>
+<div class="footer"><span>ریاضی‌یار هشتم · نسخه طراحی مجدد</span><span>محیط فارسی · قابل استفاده بدون اینترنت</span></div>
+</main>
+</div>
+</div>
+<script>
+(function(){
+ function byId(id){return document.getElementById(id);}
+ function fa(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});}
+ function en(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/،/g,',');}
+ function openPage(id){
+  var pages=document.querySelectorAll('.page'),buttons=document.querySelectorAll('.nav button');
+  for(var i=0;i<pages.length;i++)pages[i].className='page'+(pages[i].id===id?' active':'');
+  for(var j=0;j<buttons.length;j++)buttons[j].className=buttons[j].getAttribute('data-page')===id?'active':'';
+  window.scrollTo(0,0);
+ }
+ var nav=document.querySelectorAll('[data-page]');
+ for(var i=0;i<nav.length;i++)nav[i].onclick=function(){openPage(this.getAttribute('data-page'));};
+ var opens=document.querySelectorAll('[data-open]');
+ for(var j=0;j<opens.length;j++)opens[j].onclick=function(){openPage(this.getAttribute('data-open'));};
+ function updatePyth(){
+  var a=Number(byId('aRange').value),b=Number(byId('bRange').value),c=Math.sqrt(a*a+b*b);
+  byId('aValue').innerHTML=fa(a);byId('bValue').innerHTML=fa(b);
+  var x1=48,y1=215,x2=48,y2=215-a*13,x3=48+b*18,y3=215;
+  byId('trianglePoly').setAttribute('points',x1+','+y1+' '+x2+','+y2+' '+x3+','+y3);
+  byId('rightAngle').setAttribute('d','M48 '+(y1-18)+' L66 '+(y1-18)+' L66 '+y1);
+  byId('aLabel').setAttribute('x','25');byId('aLabel').setAttribute('y',((y1+y2)/2));
+  byId('aLabel').textContent='a = '+a;
+  byId('bLabel').setAttribute('x',48+b*9-10);byId('bLabel').setAttribute('y','239');byId('bLabel').textContent='b = '+b;
+  byId('cLabel').setAttribute('x',48+b*9+5);byId('cLabel').setAttribute('y',215-a*6-7);byId('cLabel').textContent='c ≈ '+c.toFixed(2);
+  byId('pythOutput').innerHTML='وتر مثلث برابر است با <strong>'+c.toFixed(3)+'</strong> واحد.';
+  byId('pythSteps').innerHTML='<div class="step"><span class="stepnum">۱</span>مربع ضلع اول: a² = '+a+'² = '+(a*a)+'</div><div class="step"><span class="stepnum">۲</span>مربع ضلع دوم: b² = '+b+'² = '+(b*b)+'</div><div class="step"><span class="stepnum">۳</span>جمع مربع‌ها: c² = '+(a*a)+' + '+(b*b)+' = '+(a*a+b*b)+'</div><div class="step"><span class="stepnum">۴</span>ریشه دوم می‌گیریم: c = √'+(a*a+b*b)+' ≈ <strong>'+c.toFixed(3)+'</strong></div>';
+ }
+ byId('aRange').oninput=updatePyth;byId('bRange').oninput=updatePyth;updatePyth();
+ byId('solveEquation').onclick=function(){
+  var a=Number(en(byId('algA').value)),b=Number(en(byId('algB').value));
+  if(!isFinite(a)||!isFinite(b)||Math.abs(a)>50||Math.abs(b)>50){byId('algAnswer').textContent='لطفاً عددی بین منفی ۵۰ تا مثبت ۵۰ وارد کن.';return;}
+  var x=b-a;
+  byId('algAnswer').innerHTML='جواب معادله: <strong>x = '+fa(x)+'</strong>';
+  byId('algSteps').innerHTML='<div class="step"><span class="stepnum">۱</span>معادله اولیه: x + ('+fa(a)+') = '+fa(b)+'</div><div class="step"><span class="stepnum">۲</span>از هر دو طرف '+fa(a)+' کم می‌کنیم تا تساوی حفظ شود.</div><div class="step"><span class="stepnum">۳</span>x = '+fa(b)+' − ('+fa(a)+') = <strong>'+fa(x)+'</strong></div><div class="step"><span class="stepnum">۴</span>بررسی: '+fa(x)+' + ('+fa(a)+') = '+fa(b)+'؛ پس پاسخ درست است.</div>';
+ };
+ var counts=[0,0,0,0,0,0],total=0,faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ function drawDice(){
+  var max=1;for(var i=0;i<6;i++)if(counts[i]>max)max=counts[i];
+  var html='';for(var j=0;j<6;j++){var h=counts[j]/max*85;html+='<div class="barcol"><span class="barval">'+fa(counts[j])+'</span><div class="bar" style="height:'+Math.max(3,h)+'px"></div><span class="barlabel">'+fa(j+1)+'</span></div>';}
+  byId('diceBars').innerHTML=html;byId('rollCount').textContent=fa(total)+' پرتاب';
+  byId('diceSummary').innerHTML=total?'آخرین نتیجه: <strong>'+fa(Number(byId('diceFace').getAttribute('data-value'))||0)+'</strong> · تعداد کل پرتاب‌ها: '+fa(total):'هنوز آزمایشی انجام نشده است.';
+ }
+ function roll(n){var last=1;for(var k=0;k<n;k++){last=Math.floor(Math.random()*6)+1;counts[last-1]++;total++;}byId('diceFace').textContent=faces[last-1];byId('diceFace').setAttribute('data-value',last);drawDice();}
+ byId('rollOne').onclick=function(){roll(1);};byId('rollTen').onclick=function(){roll(10);};
+ byId('resetDice').onclick=function(){counts=[0,0,0,0,0,0];total=0;byId('diceFace').textContent='⚄';byId('diceFace').setAttribute('data-value','0');drawDice();};
+ drawDice();
+ byId('analyzeData').onclick=function(){
+  var raw=en(byId('dataInput').value),parts=raw.split(','),vals=[];
+  for(var i=0;i<parts.length;i++){var t=parts[i].replace(/^\s+|\s+$/g,'');if(t!==''){var v=Number(t);if(!isFinite(v)){byId('dataOutput').textContent='یکی از داده‌ها معتبر نیست.';return;}vals.push(v);}}
+  if(vals.length<2){byId('dataOutput').textContent='حداقل دو داده وارد کن.';return;}
+  var sum=0,min=vals[0],max=vals[0];for(var j=0;j<vals.length;j++){sum+=vals[j];if(vals[j]<min)min=vals[j];if(vals[j]>max)max=vals[j];}
+  byId('dataOutput').innerHTML='تعداد داده‌ها: <strong>'+fa(vals.length)+'</strong><br>میانگین: <strong>'+fa((sum/vals.length).toFixed(2))+'</strong><br>دامنه تغییرات: <strong>'+fa(max-min)+'</strong> (بیشینه منهای کمینه)';
+ };
+ var questions=[
+  {q:'اگر ضلع‌های قائم یک مثلث ۳ و ۴ باشند، طول وتر چقدر است؟',o:['۵','۶','۷','۱۲'],c:0,e:'طبق رابطه فیثاغورس: ۳² + ۴² = ۹ + ۱۶ = ۲۵ و ریشه دوم ۲۵ برابر ۵ است.'},
+  {q:'اگر x + ۶ = ۱۴ باشد، مقدار x کدام است؟',o:['۶','۷','۸','۲۰'],c:2,e:'برای تنها ماندن x، از هر دو طرف ۶ کم می‌کنیم؛ پس x = ۱۴ − ۶ = ۸.'},
+  {q:'دامنه تغییرات داده‌های ۲، ۵، ۹ و ۴ چند است؟',o:['۴','۵','۷','۹'],c:2,e:'دامنه تغییرات برابر بیشینه منهای کمینه است: ۹ − ۲ = ۷.'}
+ ];
+ var qi=0,score=0,locked=false;
+ function renderQuestion(){
+  locked=false;byId('questionTitle').textContent='پرسش '+fa(qi+1);byId('questionProgress').textContent=fa(qi+1)+' از '+fa(questions.length);byId('questionText').textContent=questions[qi].q;byId('questionFeedback').className='feedback';byId('questionFeedback').textContent='';byId('nextQuestion').style.display='none';byId('scoreLabel').textContent='امتیاز: '+fa(score);
+  var box=byId('questionOptions');box.innerHTML='';
+  for(var i=0;i<questions[qi].o.length;i++){(function(index){var b=document.createElement('button');b.className='quizoption';b.textContent=questions[qi].o[index];b.onclick=function(){if(locked)return;locked=true;var ok=index===questions[qi].c;if(ok)score++;var all=box.getElementsByTagName('button');for(var z=0;z<all.length;z++)all[z].disabled=true;var f=byId('questionFeedback');f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'پاسخ درست است. ':'پاسخ درست: '+questions[qi].o[questions[qi].c]+'. ')+questions[qi].e;byId('scoreLabel').textContent='امتیاز: '+fa(score);byId('nextQuestion').style.display='inline-block';byId('nextQuestion').textContent=qi===questions.length-1?'نمایش نتیجه':'پرسش بعدی';};box.appendChild(b);})(i);}
+ }
+ byId('nextQuestion').onclick=function(){if(qi<questions.length-1){qi++;renderQuestion();}else{byId('questionText').textContent='آزمون به پایان رسید. امتیاز نهایی: '+fa(score)+' از '+fa(questions.length);byId('questionOptions').innerHTML='';byId('questionFeedback').className='feedback good';byId('questionFeedback').textContent='برای یادگیری بیشتر، به آزمایشگاه‌ها برگرد و دوباره مفاهیم را بررسی کن.';byId('nextQuestion').style.display='none';}};
+ renderQuestion();
+})();
+
+(function(){
+ function g(id){return document.getElementById(id);}
+ function fNum(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});}
+
+ var cams={
+  geo:{rx:-0.35,ry:0.5,z:34,drag:false,lx:0,ly:0,auto:true},
+  alg:{rx:-0.2,ry:0.25,z:42,drag:false,lx:0,ly:0,auto:false},
+  stat:{rx:-0.35,ry:0.45,z:40,drag:false,lx:0,ly:0,auto:true},
+  m:{rx:-0.35,ry:0.45,z:36,drag:false,lx:0,ly:0,auto:true}
+ };
+
+ function bindC(key){
+  var c=g(key+'3dCanvas'); if(!c) return;
+  function dn(x,y){cams[key].drag=true;cams[key].auto=false;cams[key].lx=x;cams[key].ly=y;}
+  function mv(x,y){
+   if(!cams[key].drag) return;
+   cams[key].ry+=(x-cams[key].lx)*0.012;
+   cams[key].rx+=(y-cams[key].ly)*0.012;
+   cams[key].rx=Math.max(-1.3,Math.min(1.3,cams[key].rx));
+   cams[key].lx=x;cams[key].ly=y;
+  }
+  function up(){cams[key].drag=false;}
+  c.addEventListener('mousedown',function(e){dn(e.clientX,e.clientY);});
+  window.addEventListener('mousemove',function(e){mv(e.clientX,e.clientY);});
+  window.addEventListener('mouseup',up);
+  c.addEventListener('touchstart',function(e){if(e.touches.length===1)dn(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  c.addEventListener('touchmove',function(e){if(e.touches.length===1)mv(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  c.addEventListener('touchend',up);
+ }
+ ['geo','alg','stat','m'].forEach(bindC);
+
+ function fitCanvases(){
+  ['geo','alg','stat','m'].forEach(function(k){
+   var c=g(k+'3dCanvas');
+   if(c && c.parentElement && c.parentElement.offsetWidth>0){
+    c.width=c.parentElement.offsetWidth;
+    c.height=c.parentElement.offsetHeight;
+   }
+  });
+ }
+ window.addEventListener('resize',fitCanvases);
+ document.querySelectorAll('[data-page],[data-open]').forEach(function(el){
+  el.addEventListener('click',function(){setTimeout(fitCanvases,40);});
+ });
+ setTimeout(fitCanvases,80);
+
+ function prj(x,y,z,cam,w,h){
+  var x1=x*Math.cos(cam.ry)-z*Math.sin(cam.ry);
+  var z1=z*Math.cos(cam.ry)+x*Math.sin(cam.ry);
+  var y2=y*Math.cos(cam.rx)-z1*Math.sin(cam.rx);
+  var z2=z1*Math.cos(cam.rx)+y*Math.sin(cam.rx);
+  var sc=(14/(14+z2))*cam.z;
+  return {x:w/2+x1*sc,y:h/2-y2*sc,z:z2};
+ }
+
+ function poly(ctx,pts3,cam,w,h,fill,stroke,lw){
+  var p=pts3.map(function(v){return prj(v[0],v[1],v[2],cam,w,h);});
+  ctx.beginPath();
+  ctx.moveTo(p[0].x,p[0].y);
+  for(var i=1;i<p.length;i++) ctx.lineTo(p[i].x,p[i].y);
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.4;ctx.stroke();}
+ }
+
+ function box(ctx,cx,cy,cz,dx,dy,dz,cam,w,h,cTop,cSide,stroke){
+  var hx=dx/2,hy=dy/2,hz=dz/2;
+  var v=[
+   [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+   [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+  ];
+  var f=[
+   {i:[0,1,2,3],c:cSide},{i:[4,5,6,7],c:cSide},{i:[0,1,5,4],c:cSide},
+   {i:[2,3,7,6],c:cTop},{i:[1,2,6,5],c:cSide},{i:[0,3,7,4],c:cSide}
+  ];
+  f.sort(function(a,b){
+   var za=a.i.reduce(function(s,k){return s+prj(v[k][0],v[k][1],v[k][2],cam,w,h).z;},0);
+   var zb=b.i.reduce(function(s,k){return s+prj(v[k][0],v[k][1],v[k][2],cam,w,h).z;},0);
+   return zb-za;
+  });
+  f.forEach(function(face){
+   poly(ctx,face.i.map(function(idx){return v[idx];}),cam,w,h,face.c,stroke,1.1);
+  });
+ }
+
+ function extrude(ctx,pts2,z0,z1,cam,w,h,fMain,fSide,stroke){
+  var n=pts2.length;
+  var fr=pts2.map(function(p){return [p[0],p[1],z1];});
+  var bk=pts2.map(function(p){return [p[0],p[1],z0];});
+  poly(ctx,bk,cam,w,h,fSide,stroke,1.1);
+  for(var i=0;i<n;i++){
+   var nx=(i+1)%n;
+   poly(ctx,[bk[i],bk[nx],fr[nx],fr[i]],cam,w,h,fSide,stroke,1.1);
+  }
+  poly(ctx,fr,cam,w,h,fMain,stroke,1.6);
+ }
+
+ // منطق مأموریت‌ها
+ var curM=0, mXP=0, mDone=[false,false,false,false];
+ var mVals=[4, 3, 4, 12];
+ var missions=[
+  {title:'مأموریت ۱: پل فیثاغورس',xp:50,story:'ارتفاع ستون اول (a) برابر ۶ و فاصله افقی (b) را طوری تنظیم کن که طول وتر (c) برابر ۱۰ شود.',label:'مقدار b:',min:1,max:12,
+   check:function(v){return Math.abs(Math.sqrt(36+v*v)-10)<0.01;},
+   okMsg:'آفرین! ۶² + ۸² = ۱۰۰ و وتر برابر ۱۰ شد.',badMsg:'هنوز وتر برابر ۱۰ نشده است (۶² + b² = ۱۰۰).'},
+  {title:'مأموریت ۲: تعادل ترازو',xp:50,story:'در معادله 2x + 4 = 16، مقدار x را پیدا کن تا دو طرف برابر شوند.',label:'مقدار x:',min:1,max:15,
+   check:function(v){return (2*v+4)===16;},
+   okMsg:'دقیقاً! ۲(۶) + ۴ = ۱۶.',badMsg:'مقدار 2x + 4 با ۱۶ برابر نیست.'},
+  {title:'مأموریت ۳: منشور شش‌ضلعی',xp:50,story:'تعداد اضلاع چندضلعی منتظمی را انتخاب کن که مجموع زوایای داخلی آن ۷۲۰ درجه باشد.',label:'تعداد اضلاع n:',min:3,max:10,
+   check:function(v){return ((v-2)*180)===720;},
+   okMsg:'عالی! (۶ - ۲) × ۱۸۰ = ۷۲۰ درجه.',badMsg:'مجموع زوایای داخلی برابر ۷۲۰ درجه نیست.'},
+  {title:'مأموریت ۴: میانگین دما',xp:50,story:'دمای چهار روز ۱۰، ۱۲، ۱۴ و ۱۶ است. دمای روز پنجم را طوری تنظیم کن که میانگین ۵ روز برابر ۱۴ شود.',label:'دمای روز پنجم:',min:5,max:30,
+   check:function(v){return ((10+12+14+16+v)/5)===14;},
+   okMsg:'فوق‌العاده! مجموع ۵ روز ۷۰ و میانگین ۱۴ شد.',badMsg:'میانگین ۵ عدد هنوز ۱۴ نشده است.'}
+ ];
+
+ function renderMCards(){
+  var h='';
+  for(var i=0;i<missions.length;i++){
+   var cls='m-card'+(i===curM?' active':'')+(mDone[i]?' done':'');
+   h+='<div class="'+cls+'" data-midx="'+i+'" style="cursor:pointer"><div>'+(mDone[i]?'✓':'⚑')+'</div><b>مأموریت '+fNum(i+1)+'</b><span>'+fNum(missions[i].xp)+' امتیاز</span></div>';
+  }
+  g('mCardsBox').innerHTML=h;
+  g('mCardsBox').querySelectorAll('[data-midx]').forEach(function(el){
+   el.onclick=function(){loadM(Number(this.getAttribute('data-midx')));};
+  });
+ }
+
+ function loadM(idx){
+  curM=idx;
+  var m=missions[idx];
+  g('mStoryBox').innerHTML='<strong>'+m.title+'</strong> — '+m.story;
+  g('mInputArea').innerHTML='<div class="rangebox"><div class="rangehead"><label id="mLbl">'+m.label+'</label><b id="mValTxt">'+fNum(mVals[idx])+'</b></div><input id="mSlider" type="range" min="'+m.min+'" max="'+m.max+'" value="'+mVals[idx]+'"></div>';
+  g('mSlider').oninput=function(){
+   mVals[curM]=Number(this.value);
+   g('mValTxt').textContent=fNum(mVals[curM]);
+  };
+  g('mFeedbackBox').className='feedback';
+  g('mNextBtn').style.display=(mDone[idx] && idx<missions.length-1)?'inline-block':'none';
+  renderMCards();
+ }
+
+ g('mCheckBtn').onclick=function(){
+  var m=missions[curM], ok=m.check(mVals[curM]);
+  var fb=g('mFeedbackBox');
+  fb.className='feedback '+(ok?'good':'bad');
+  fb.textContent=ok?m.okMsg:m.badMsg;
+  if(ok){
+   if(!mDone[curM]){mDone[curM]=true;mXP+=m.xp;g('mXpPill').textContent='امتیاز مأموریت: '+fNum(mXP);}
+   renderMCards();
+   if(curM<missions.length-1) g('mNextBtn').style.display='inline-block';
+  }
+ };
+ g('mNextBtn').onclick=function(){if(curM<missions.length-1) loadM(curM+1);};
+ loadM(0);
+
+ function loop3D(){
+  // 1. هندسه 3D
+  var gc=g('geo3dCanvas');
+  if(gc && gc.width>0){
+   var ctx=gc.getContext('2d'), w=gc.width, h=gc.height, cam=cams.geo;
+   ctx.clearRect(0,0,w,h);
+   if(cam.auto) cam.ry+=0.005;
+   var a=(Number(g('aRange').value)||3)*0.26, b=(Number(g('bRange').value)||4)*0.26;
+   var ox=-0.7, oy=-0.55, p0=[ox,oy], p1=[ox+b,oy], p2=[ox,oy+a];
+   extrude(ctx,[p0,p2,[ox-a,oy+a],[ox-a,oy]],-0.2,0.2,cam,w,h,'rgba(57,214,197,.42)','rgba(57,214,197,.2)','#39d6c5');
+   extrude(ctx,[p0,p1,[ox+b,oy-b],[ox,oy-b]],-0.2,0.2,cam,w,h,'rgba(115,224,176,.42)','rgba(115,224,176,.2)','#73e0b0');
+   var nx=-(p1[1]-p2[1]), ny=(p1[0]-p2[0]);
+   extrude(ctx,[p2,p1,[p1[0]+nx,p1[1]+ny],[p2[0]+nx,p2[1]+ny]],-0.2,0.2,cam,w,h,'rgba(242,189,102,.42)','rgba(242,189,102,.2)','#f2bd66');
+   extrude(ctx,[p0,p1,p2],-0.3,0.3,cam,w,h,'rgba(255,255,255,.85)','rgba(200,220,230,.35)','#fff');
+  }
+  // 2. ترازوی 3D
+  var ac=g('alg3dCanvas');
+  if(ac && ac.width>0){
+   var actx=ac.getContext('2d'), aw=ac.width, ah=ac.height, acam=cams.alg;
+   actx.clearRect(0,0,aw,ah);
+   var aVal=Number(g('algA').value)||0, bVal=Number(g('algB').value)||0;
+   var tilt=Math.max(-0.32,Math.min(0.32,(aVal-bVal)*0.03));
+   box(actx,0,-1.3,0,2.0,0.2,1.2,acam,aw,ah,'#1d4054','#102a3d','#39d6c5');
+   box(actx,0,-0.25,0,0.22,2.0,0.22,acam,aw,ah,'#39d6c5','#154e5e','#8bf1e5');
+   var L=1.9, lx=-L*Math.cos(tilt), ly=0.75-L*Math.sin(tilt), rx=L*Math.cos(tilt), ry=0.75+L*Math.sin(tilt);
+   var pL=prj(lx,ly,0,acam,aw,ah), pR=prj(rx,ry,0,acam,aw,ah);
+   actx.beginPath();actx.moveTo(pL.x,pL.y);actx.lineTo(pR.x,pR.y);
+   actx.strokeStyle='#f2bd66';actx.lineWidth=5;actx.stroke();
+   box(actx,lx,ly-0.2,0,1.1,0.1,0.9,acam,aw,ah,'#28635f','#123b48','#8bf1e5');
+   box(actx,rx,ry-0.2,0,1.1,0.1,0.9,acam,aw,ah,'#28635f','#123b48','#8bf1e5');
+   box(actx,lx,ly+0.15,0,0.6,0.6,0.6,acam,aw,ah,'#39d6c5','#188894','#fff');
+   box(actx,rx,ry+0.15,0,0.6,0.6,0.6,acam,aw,ah,'#f2bd66','#9c6e23','#fff');
+  }
+  // 3. ستون‌های سه‌بعدی آمار
+  var sc=g('stat3dCanvas');
+  if(sc && sc.width>0){
+   var sctx=sc.getContext('2d'), sw=sc.width, sh=sc.height, scam=cams.stat;
+   sctx.clearRect(0,0,sw,sh);
+   if(scam.auto) scam.ry+=0.006;
+   var vals=[];
+   g('diceBars').querySelectorAll('.barval').forEach(function(el){
+    var n=Number(String(el.textContent).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}));
+    vals.push(isNaN(n)?0:n);
+   });
+   var mx=Math.max(1,Math.max.apply(null,vals.length?vals:[1]));
+   for(var i=0;i<6;i++){
+    var bh=Math.max(0.15,((vals[i]||0)/mx)*1.8);
+    box(sctx,-1.75+i*0.7,-0.9+bh/2,0,0.42,bh,0.42,scam,sw,sh,'#8bf1e5','#239b9e','#071827');
+   }
+  }
+  // 4. شبیه‌ساز سه‌بعدی مأموریت‌ها
+  var mc=g('m3dCanvas');
+  if(mc && mc.width>0){
+   var mctx=mc.getContext('2d'), mw=mc.width, mh=mc.height, mcam=cams.m;
+   mctx.clearRect(0,0,mw,mh);
+   if(mcam.auto) mcam.ry+=0.006;
+   if(curM===0){
+    var ma=6*0.22, mb=mVals[0]*0.22;
+    extrude(mctx,[[-0.9,-0.7],[-0.9+mb,-0.7],[-0.9,-0.7+ma]],-0.25,0.25,mcam,mw,mh,'rgba(57,214,197,.45)','rgba(57,214,197,.2)','#39d6c5');
+   } else if(curM===1){
+    var diff=(2*mVals[1]+4)-16, t=Math.max(-0.35,Math.min(0.35,diff*0.05));
+    box(mctx,0,-0.2,0,0.2,1.8,0.2,mcam,mw,mh,'#39d6c5','#154e5e','#8bf1e5');
+    var p1=prj(-1.7*Math.cos(t),0.6-1.7*Math.sin(t),0,mcam,mw,mh);
+    var p2=prj(1.7*Math.cos(t),0.6+1.7*Math.sin(t),0,mcam,mw,mh);
+    mctx.beginPath();mctx.moveTo(p1.x,p1.y);mctx.lineTo(p2.x,p2.y);mctx.strokeStyle=diff===0?'#73e0b0':'#f2bd66';mctx.lineWidth=5;mctx.stroke();
+   } else if(curM===2){
+    var n=mVals[2], pts=[];
+    for(var k=0;k<n;k++){var ang=k*2*Math.PI/n;pts.push([1.4*Math.cos(ang),1.4*Math.sin(ang)]);}
+    extrude(mctx,pts,-0.55,0.55,mcam,mw,mh,'rgba(242,189,102,.42)','rgba(57,214,197,.22)','#f2bd66');
+   } else {
+    var arr=[10,12,14,16,mVals[3]];
+    for(var j=0;j<5;j++){
+     var hBar=arr[j]*0.08;
+     box(mctx,-1.4+j*0.7,-0.9+hBar/2,0,0.4,hBar,0.4,mcam,mw,mh,j===4?'#f2bd66':'#39d6c5','#124b59','#fff');
+    }
+   }
+  }
+  requestAnimationFrame(loop3D);
+ }
+ requestAnimationFrame(loop3D);
+})();
+
+</script>
+</body>
+  </html>
