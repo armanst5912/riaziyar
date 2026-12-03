@@ -1,6 +1,7 @@
 
 const express = require("express");
 const cors = require("cors");
+const OpenAI = require("openai");
 
 const app = express();
 
@@ -9,9 +10,14 @@ app.use(express.json({ limit: "20kb" }));
 
 const PORT = process.env.PORT || 3000;
 
+const client = new OpenAI({
+  baseURL: "https://api-ai.hibanacloud.ir/v1",
+  apiKey: process.env.AI_API_KEY || "NOT_CONFIGURED"
+});
+
 app.get("/", (req, res) => {
   res.json({
-    name: "RiaziYar AI Server",
+    name: "RiaziYar AI",
     status: "online"
   });
 });
@@ -28,56 +34,43 @@ app.post("/api/chat", async (req, res) => {
 
     if (message.length > 3000) {
       return res.status(400).json({
-        error: "متن سؤال بیش از حد طولانی است."
+        error: "سؤال بیش از حد طولانی است."
       });
     }
 
-    const apiKey = process.env.AI_API_KEY;
-    const apiUrl = process.env.AI_API_URL;
-    const model = process.env.AI_MODEL;
-
-    if (!apiKey || !apiUrl || !model) {
+    if (!process.env.AI_API_KEY) {
       return res.status(503).json({
-        error: "سرویس هوش مصنوعی هنوز تنظیم نشده است."
+        error: "کلید هوش مصنوعی هنوز تنظیم نشده است."
       });
     }
 
-    const response = await fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model,
-        messages: [
-          {
-            role: "system",
-            content: "تو دستیار آموزشی ریاضی‌یار برای دانش‌آموزان پایه هشتم هستی. فارسی روان صحبت کن، مسائل ریاضی را مرحله‌به‌مرحله توضیح بده و پاسخ‌ها را آموزشی و قابل فهم ارائه کن."
-          },
-          {
-            role: "user",
-            content: message
-          }
-        ]
-      })
+    const completion = await client.chat.completions.create({
+      model: "qwen/qwen3.8-flash",
+      messages: [
+        {
+          role: "system",
+          content: "تو دستیار آموزشی ریاضی‌یار برای دانش‌آموزان پایه هشتم هستی. فارسی روان صحبت کن. مسائل ریاضی را مرحله‌به‌مرحله، دقیق و قابل فهم توضیح بده. اگر سؤال خارج از حوزه آموزش بود، محترمانه پاسخ کوتاهی بده."
+        },
+        {
+          role: "user",
+          content: message
+        }
+      ],
+      max_completion_tokens: 2000,
+      reasoning_effort: "low"
     });
 
-    if (!response.ok) {
-      return res.status(502).json({
-        error: "ارتباط با سرویس هوش مصنوعی برقرار نشد."
-      });
-    }
-
-    const data = await response.json();
+    const answer = completion.choices?.[0]?.message?.content;
 
     res.json({
-      answer: data.choices?.[0]?.message?.content || "پاسخی دریافت نشد."
+      answer: answer || "پاسخی دریافت نشد."
     });
 
   } catch (error) {
+    console.error("AI error:", error.message);
+
     res.status(500).json({
-      error: "خطای داخلی سرور رخ داد."
+      error: "در دریافت پاسخ از هوش مصنوعی مشکلی رخ داد."
     });
   }
 });
