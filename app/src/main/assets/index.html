@@ -125,6 +125,35 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
 @media(max-width:700px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+<style>
+.chat-answer { direction: rtl; text-align: right; overflow-wrap: anywhere; }
+.chat-answer h2, .chat-answer h3 { margin: 10px 0 6px; font-size: 1.08em; }
+.chat-answer p { margin: 5px 0 10px; }
+.chat-answer ul, .chat-answer ol { padding-right: 22px; margin: 6px 0 10px; }
+.chat-answer .math-block {
+  direction: ltr; text-align: center; unicode-bidi: isolate;
+  overflow-x: auto; overflow-y: hidden; margin: 14px 0;
+  padding: 8px 4px; max-width: 100%;
+}
+.chat-answer .math-inline { direction: ltr; unicode-bidi: isolate; }
+.chat-answer mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -626,16 +655,73 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
 
  if (!input || !messages || !send || !clear || !status) return;
 
+ function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, function(ch){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+ }
+
+ function formatAnswer(raw){
+  let text = escapeHTML(raw || "");
+  const mathParts = [];
+
+  // Temporarily protect LaTeX so Markdown formatting does not alter formulas.
+  function holdMath(value, display){
+   const token = "MATHPLACEHOLDER" + mathParts.length + "END";
+   mathParts.push(
+    '<span class="' + (display ? 'math-block' : 'math-inline') + '">' +
+    (display ? '\\[' + value + '\\]' : '\\(' + value + '\\)') +
+    '</span>'
+   );
+   return token;
+  }
+
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, function(_, formula){
+   return holdMath(formula, true);
+  });
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, function(_, formula){
+   return holdMath(formula, true);
+  });
+  text = text.replace(/\\\(([\s\S]*?)\\\)/g, function(_, formula){
+   return holdMath(formula, false);
+  });
+
+  // Basic Markdown: headings, bold, italic, lists and line breaks.
+  text = text.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+  text = text.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  text = text.replace(/^\s*[-*]\s+(.+)$/gm, '<div>• $1</div>');
+  text = text.replace(/\n{2,}/g, '<br><br>');
+  text = text.replace(/\n/g, '<br>');
+
+  mathParts.forEach(function(markup, index){
+   text = text.replace("MATHPLACEHOLDER" + index + "END", markup);
+  });
+  return text;
+ }
+
  function addMessage(text, isAI){
   const bubble = document.createElement("div");
   bubble.style.cssText =
    "background:" + (isAI ? "#123b48" : "#17384b") + ";" +
    "border:1px solid " + (isAI ? "#28635f" : "#31566a") + ";" +
-   "padding:12px;border-radius:12px;margin-bottom:12px;font-size:12px;" +
-   "line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;max-width:95%;" +
+   "padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px;" +
+   "line-height:2;white-space:normal;overflow-wrap:anywhere;max-width:95%;" +
    (isAI ? "margin-right:0;" : "margin-right:auto;");
-  bubble.textContent = text;
+  if (isAI) {
+   bubble.className = "chat-answer";
+   bubble.innerHTML = formatAnswer(text);
+  } else {
+   bubble.textContent = text;
+  }
   messages.appendChild(bubble);
+
+  if (isAI && window.MathJax && window.MathJax.typesetPromise) {
+   window.MathJax.typesetPromise([bubble]).catch(function(error){
+    console.warn("Math rendering error:", error);
+   });
+  }
   messages.scrollTop = messages.scrollHeight;
  }
 
