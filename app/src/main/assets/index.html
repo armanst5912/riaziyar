@@ -130,7 +130,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="brandmark">π</div><div class="brandname">ریاضی‌یار هشتم<small>آزمایشگاه تعاملی ریاضیات</small></div></div>
- <div class="status"><i class="dot"></i> حالت آفلاین فعال</div>
+ <div class="status"><i class="dot"></i> آزمایشگاه آفلاین · دستیار آنلاین</div>
 </header>
 <div class="layout">
 <aside class="sidebar">
@@ -142,6 +142,7 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
   <button data-page="statistics"><span class="navicon">▥</span>آمار و احتمال</button>
   <button data-page="missions"><span class="navicon">⚑</span>مأموریت‌ها</button>
   <button data-page="assessment"><span class="navicon">✓</span>سنجش یادگیری</button>
+  <button data-page="assistant"><span class="navicon">✦</span>دستیار هوشمند</button>
  </nav>
  <div class="sidebar-note"><strong>یادگیری فعال</strong>هر آزمایش را با پیش‌بینی خودت شروع کن؛ سپس نتیجه را بررسی و دلیل آن را توضیح بده.</div>
 </aside>
@@ -271,7 +272,41 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
  </div>
  <div class="hint">این آزمون کوتاه برای بازخورد اولیه است؛ برای نسخه نهایی جشنواره باید بانک سؤال متنوع و بازبینی‌شده تهیه شود.</div>
 </section>
-<div class="footer"><span>ریاضی‌یار هشتم · نسخه طراحی مجدد</span><span>محیط فارسی · قابل استفاده بدون اینترنت</span></div>
+
+<section id="assistant" class="page">
+ <div class="pagehead">
+  <div>
+   <div class="eyebrow">RIAZIYAAR AI</div>
+   <h1>دستیار هوشمند ریاضی‌یار</h1>
+   <p class="sub">پرسش و پاسخ آموزشی ریاضی و علوم پایه هشتم</p>
+  </div>
+  <span class="pill">دستیار آنلاین</span>
+ </div>
+ <div class="panel">
+  <div id="chatMessages" role="log" aria-live="polite" style="
+   height:380px;overflow-y:auto;background:#081d2c;border:1px solid #1d4054;
+   border-radius:12px;padding:14px;margin-bottom:14px
+  ">
+   <div style="background:#123b48;padding:12px;border-radius:12px;font-size:12px;max-width:90%;line-height:2">
+    سلام! من دستیار هوشمند ریاضی‌یار هستم.
+    سؤال ریاضی یا علوم خودت را بنویس تا راهنمایی‌ات کنم.
+   </div>
+  </div>
+  <label for="chatInput">سؤال خود را بنویس:</label>
+  <textarea id="chatInput" rows="3" maxlength="3000"
+   placeholder="مثلاً چرا عدد ۲ تنها عدد اول زوج است؟"
+   style="width:100%;resize:vertical;background:#081d2c;color:#eaf4f7;border:1px solid #315166;border-radius:10px;padding:12px;font:inherit"></textarea>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+   <button class="primary" id="sendChat" type="button">ارسال سؤال</button>
+   <button class="secondary" id="clearChat" type="button">گفت‌وگوی جدید</button>
+  </div>
+  <p class="sub" id="chatStatus" role="status" aria-live="polite" style="margin-top:12px">
+   برای استفاده از دستیار، اتصال اینترنت لازم است.
+  </p>
+ </div>
+</section>
+
+<div class="footer"><span>ریاضی‌یار هشتم · نسخه طراحی مجدد</span><span>آزمایشگاه آفلاین · دستیار نیازمند اینترنت</span></div>
 </main>
 </div>
 </div>
@@ -579,6 +614,85 @@ input[type=range]{width:100%;accent-color:var(--cyan);direction:ltr}
   requestAnimationFrame(loop3D);
  }
  requestAnimationFrame(loop3D);
+})();
+
+
+(function(){
+ const input = document.getElementById("chatInput");
+ const messages = document.getElementById("chatMessages");
+ const send = document.getElementById("sendChat");
+ const clear = document.getElementById("clearChat");
+ const status = document.getElementById("chatStatus");
+
+ if (!input || !messages || !send || !clear || !status) return;
+
+ function addMessage(text, isAI){
+  const bubble = document.createElement("div");
+  bubble.style.cssText =
+   "background:" + (isAI ? "#123b48" : "#17384b") + ";" +
+   "border:1px solid " + (isAI ? "#28635f" : "#31566a") + ";" +
+   "padding:12px;border-radius:12px;margin-bottom:12px;font-size:12px;" +
+   "line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;max-width:95%;" +
+   (isAI ? "margin-right:0;" : "margin-right:auto;");
+  bubble.textContent = text;
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
+ }
+
+ async function askAI(){
+  const message = input.value.trim();
+  if (!message || send.disabled) return;
+
+  addMessage(message, false);
+  input.value = "";
+  send.disabled = true;
+  send.textContent = "در حال ارسال...";
+  status.textContent = "در حال دریافت پاسخ؛ ممکن است شروع سرور کمی زمان ببرد.";
+
+  try {
+   const response = await fetch("https://riaziyar-ai.onrender.com/api/chat", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({message: message})
+   });
+
+   let data;
+   try {
+    data = await response.json();
+   } catch (_) {
+    throw new Error("پاسخ سرور قابل خواندن نیست. کمی بعد دوباره تلاش کن.");
+   }
+
+   if (!response.ok) {
+    throw new Error(data.error || "خطا در دریافت پاسخ از سرور.");
+   }
+
+   addMessage(data.answer || "پاسخی دریافت نشد.", true);
+   status.textContent = "پاسخ دریافت شد.";
+  } catch (error) {
+   addMessage("مشکل در ارتباط: " + error.message, true);
+   status.textContent = "ارتباط برقرار نشد. اینترنت و وضعیت سرور را بررسی کن.";
+  } finally {
+   send.disabled = false;
+   send.textContent = "ارسال سؤال";
+   input.focus();
+  }
+ }
+
+ send.addEventListener("click", askAI);
+ input.addEventListener("keydown", function(event){
+  if (event.key === "Enter" && !event.shiftKey) {
+   event.preventDefault();
+   askAI();
+  }
+ });
+
+ clear.addEventListener("click", function(){
+  messages.innerHTML = "";
+  addMessage("گفت‌وگوی تازه شروع شد. چه سؤالی داری؟", true);
+  status.textContent = "آماده دریافت سؤال";
+  input.focus();
+ });
 })();
 
 </script>
