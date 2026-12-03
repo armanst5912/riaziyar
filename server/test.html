@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمایش دستیار ریاضی‌یار</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: #071827;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    .box {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #102b40;
+      padding: 22px;
+      border-radius: 18px;
+    }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    button {
+      background: #19c59b;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #answer {
+      margin-top: 20px;
+      line-height: 2;
+      white-space: pre-wrap;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>دستیار هوشمند ریاضی‌یار</h2>
+    <p>یک سؤال ریاضی بپرس!</p>
 
+    <input id="message" placeholder="مثلاً حاصل ۲۵ ضربدر ۴ چیست؟">
+
+    <button onclick="askAI()">ارسال سؤال</button>
+
+    <div id="answer"></div>
+  </div>
+
+  <script>
+    async function askAI() {
+      const message = document.getElementById("message").value.trim();
+      const answer = document.getElementById("answer");
+
+      if (!message) {
+        answer.textContent = "لطفاً یک سؤال بنویس.";
+        return;
+      }
+
+      answer.textContent = "در حال دریافت پاسخ...";
+
+      try {
+        const response = await fetch(
+          "https://riaziyar-ai.onrender.com/api/chat",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "خطا در ارتباط با سرور");
+        }
+
+        answer.textContent = data.answer;
+
+      } catch (error) {
+        answer.textContent = "خطا: " + error.message;
+      }
+    }
+  </script>
+</body>
+  </html>
